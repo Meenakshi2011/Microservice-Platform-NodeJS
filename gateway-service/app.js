@@ -4,6 +4,9 @@ const express =
 const cors =
     require("cors");
 
+const logger =
+    require("../shared/middleware/logger");
+
 require("dotenv").config();
 
 const gatewayRoutes =
@@ -13,6 +16,8 @@ const gatewayRoutes =
 
 const app =
     express();
+
+app.use(logger);
 
 app.use(cors());
 

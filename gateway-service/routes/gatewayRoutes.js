@@ -96,5 +96,113 @@ router.get(
     }
 );
 
+router.get(
+    "/products",
+    async (req, res) => {
+
+        try {
+
+            const result =
+                await communicator.getProducts(
+                    req.headers.authorization
+                );
+
+            res.json(result);
+
+        }
+        catch (error) {
+
+            res.status(500).json({
+                message:
+                    error.message
+            });
+
+        }
+
+    }
+);
+
+router.post(
+    "/products",
+    async (req, res) => {
+
+        try {
+
+            const result =
+                await communicator.createProduct(
+                    req.body,
+                    req.headers.authorization
+                );
+
+            res.json(result);
+
+        }
+        catch (error) {
+
+            res.status(500).json({
+                message:
+                    error.message
+            });
+
+        }
+
+    }
+);
+
+router.put(
+    "/products/:id",
+    async (req, res) => {
+
+        try {
+
+            const result =
+                await communicator.updateProduct(
+                    req.params.id,
+                    req.body,
+                    req.headers.authorization
+                );
+
+            res.json(result);
+
+        }
+        catch (error) {
+
+            res.status(500).json({
+                message:
+                    error.message
+            });
+
+        }
+
+    }
+);
+
+router.delete(
+    "/products/:id",
+    async (req, res) => {
+
+        try {
+
+            const result =
+                await communicator.deleteProduct(
+                    req.params.id,
+                    req.headers.authorization
+                );
+
+            res.json(result);
+
+        }
+        catch (error) {
+
+            res.status(500).json({
+                message:
+                    error.message
+            });
+
+        }
+
+    }
+);
+
 module.exports =
     router;

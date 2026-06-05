@@ -82,5 +82,11 @@ router.delete(
     deleteUser
 );
 
+router.get(
+    "/:id",
+    verifyToken,
+    getUserById
+);
+
 module.exports =
     router;

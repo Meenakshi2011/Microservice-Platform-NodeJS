@@ -4,6 +4,9 @@ const express =
 const cors =
     require("cors");
 
+const logger =
+    require("../shared/middleware/logger");
+
 require("dotenv").config();
 
 const {
@@ -12,6 +15,11 @@ const {
 =
 require("./config/db");
 
+const errorHandler =
+require(
+ "../shared/error/errorHandler"
+);
+
 const productRoutes =
     require(
         "./routes/productRoutes"
@@ -19,6 +27,8 @@ const productRoutes =
 
 const app =
     express();
+
+app.use(logger);
 
 app.use(cors());
 
@@ -41,6 +51,8 @@ app.get(
 
     }
 );
+
+app.use(errorHandler);
 
 app.listen(
     process.env.PORT,

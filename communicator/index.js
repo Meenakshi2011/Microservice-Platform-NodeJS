@@ -1,5 +1,8 @@
 const axios = require("axios");
-
+const services =
+require(
+ "../shared/registry/services"
+);
 class Communicator {
 
     constructor() {
@@ -7,13 +10,19 @@ class Communicator {
         this.authServiceClient =
             axios.create({
                 baseURL:
-                    "http://localhost:3001"
+                    "services.AUTH_SERVICE"
             });
 
         this.userServiceClient =
             axios.create({
                 baseURL:
-                    "http://localhost:3002"
+                    "services.USER_SERVICE"
+            });
+        
+        this.productServiceClient =
+            axios.create({
+                baseURL:
+                    "services.PRODUCT_SERVICE"
             });
 
     }
@@ -56,6 +65,69 @@ class Communicator {
         return response.data;
     }
 
+    async getProducts(token) {
+
+    const response =
+        await this.productServiceClient.get(
+            "/api/products",
+            {
+                headers: {
+                    Authorization:
+                        token
+                }
+            }
+        );
+
+    return response.data;
+}
+    async createProduct(data, token) {
+
+    const response =
+        await this.productServiceClient.post(
+            "/api/products",
+            data,
+            {
+                headers: {
+                    Authorization:
+                        token
+                }
+            }
+        );
+
+    return response.data;
+}
+    async updateProduct(id, data, token) {
+
+    const response =
+        await this.productServiceClient.put(
+            `/api/products/${id}`,
+            data,
+            {
+                headers: {
+                    Authorization:
+                        token
+                }
+            }
+        );
+
+    return response.data;
+}
+
+    async deleteProduct(id, token) {
+
+    const response =
+        await this.productServiceClient.delete(
+            `/api/products/${id}`,
+            {
+                headers: {
+                    Authorization:
+                        token
+                }
+            }
+        );
+
+    return response.data;
+}
 }
 
 module.exports =
