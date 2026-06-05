@@ -1,0 +1,38 @@
+const sql = require("mssql");
+require("dotenv").config();
+
+const config = {
+    server: process.env.DB_SERVER,
+
+    database: process.env.DB_DATABASE,
+
+    user: process.env.DB_USER,
+
+    password: process.env.DB_PASSWORD,
+
+    options: {
+        encrypt: false,
+        trustServerCertificate: true
+    },
+
+    pool: {
+        max: 10,
+        min: 0,
+        idleTimeoutMillis: 30000
+    }
+};
+
+async function connectDB() {
+    try {
+        await sql.connect(config);
+        console.log("Connected to MSSQL");
+    } catch (err) {
+        console.error("Database Connection Failed:");
+        console.error(err);
+    }
+}
+
+module.exports = {
+    sql,
+    connectDB
+};
